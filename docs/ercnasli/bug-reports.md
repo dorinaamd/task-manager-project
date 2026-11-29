@@ -27,3 +27,9 @@
 **Actual:** The edit form closes, but the task's completion status is toggled (the button changes from "Mark Done" to "Mark Undone").
 **Severity:** High (unintended state change on a core action).
 **Priority:** P1 (violates requirement 3 - completeness should only change via explicit action).
+
+## Root Cause Analysis (Code Level)
+
+**BUG-01 Root Cause:** In `src/components/TaskList.tsx` (or related Edit component), the save handler builds the updated task object from scratch using default values instead of spreading the original task object (e.g., `{...task, title: newTitle}`). This overwrites the Importance and Category fields.
+
+**BUG-02 Root Cause:** In `src/components/TaskList.tsx` at line 107, the toggle button correctly calls `onToggleComplete(task.id)`. However, the `handleEdit` or Cancel function mistakenly invokes `onToggleComplete` as well, causing the task's completion state to toggle when the user clicks Cancel.
