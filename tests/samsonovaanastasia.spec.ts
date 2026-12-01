@@ -1,4 +1,9 @@
 import { test, expect } from '@playwright/test';
+test.use({
+  screenshot: 'only-on-failure',
+  trace: 'retain-on-failure',
+  video: 'retain-on-failure',
+});
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/');
