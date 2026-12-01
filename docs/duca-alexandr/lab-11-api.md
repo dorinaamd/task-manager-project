@@ -1,7 +1,7 @@
 # Laborator 11 · Testare API — Duca Alexandr · id-ul meu: 2611211144
  
 ## 1. Documentația spune
-- POST /pet: obligatorii = `name`, `photoUrls`; status ∈ {available, pending, sold}; răspunsuri listate = doar **405 Invalid input** (niciun 200 nu e listat); lacăt = da 🔒 (petstore_auth, write:pets)
+- POST /pet: obligatorii = `name`, `photoUrls`; status ∈ {available, pending, sold}; răspunsuri listate = doar **405 Invalid input** (niciun 200 nu e listat); lacăt = da (petstore_auth, write:pets)
 - POST /store/order: tipuri = id (int64), petId (int64), quantity (int32), shipDate (date-time), status (string), complete (boolean); status ∈ {placed, approved, delivered}; răspunsuri listate = 200 successful operation, 400 Invalid Order
 - GET /store/order/{orderId}: id-uri valide = numere întregi >= 1 și <= 10; alte id-uri → „vor genera excepții"; răspunsuri listate = 200, 400 Invalid ID supplied, 404 Order not found
 - Ce documentația NU spune: dacă `quantity` poate fi 0 sau negativ (nu e definit niciun minim) și ce se întâmplă cu id-urile peste 10 la POST. POST /pet nu listează niciun răspuns 200.
