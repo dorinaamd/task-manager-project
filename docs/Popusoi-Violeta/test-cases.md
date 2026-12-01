@@ -85,3 +85,27 @@ During Laboratory 10, eleven automated tests were implemented using Playwright a
 The testing process identified two functional defects related to task title validation and task deletion. Both defects were corrected and successfully verified through repeated automated testing.
 
 The final test execution confirmed that all eleven implemented test cases passed successfully.
+## 7. Manual Test Cases
+
+The following test cases are designed for manual execution in the Daybreak Tasks application. The Result column should be completed after performing each test manually.
+
+| ID | Req | Steps | Expected | Result |
+|---|---|---|---|---|
+| MT-01 | R1 | Leave the task title empty and click Create Task. | The application does not create a task. | NOT RUN |
+| MT-02 | R1 | Enter only spaces in the title field and click Create Task. | The application does not create a task. | NOT RUN |
+| MT-03 | R2 | Enter "Buy milk", leave the description empty, and click Create Task. | The task is created without a description. | NOT RUN |
+| MT-04 | R3 | Create a new task and inspect its completion status. | The task is initially incomplete. | NOT RUN |
+| MT-05 | R4 | Open the task creation form and inspect the importance field. | Medium is selected by default. | NOT RUN |
+| MT-06 | R5 | Open the task creation form and inspect the category field. | Work is selected by default. | NOT RUN |
+| MT-07 | R6 | Enter "buy milk" as the title and create the task. | The displayed title starts with a capital letter: "Buy milk". | NOT RUN |
+| MT-08 | — | Create a task, then click Mark Done. | The task changes to completed status. | NOT RUN |
+| MT-09 | — | Create a task, click Edit, change its title, and save. | The updated title is displayed. | NOT RUN |
+| MT-10 | — | Create two tasks with the same title and delete one of them. | Only the selected task is deleted. | NOT RUN |
+
+### Manual Testing Summary
+
+- Total planned manual test cases: 10
+- Execution status: Pending manual verification
+- Results: To be recorded after execution
+
+The manual test cases complement the automated Playwright tests documented in Section 3.
