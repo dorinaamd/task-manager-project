@@ -35,6 +35,8 @@ Severity = how bad the effect is for the user. Priority = how soon it should be 
 
 **Priority:** P1, any repeated title (e.g. a daily "Gym") triggers it
 
+**Root cause (from code):** `src/App.tsx`, `handleDeleteTasks()` (line 39) keeps only tasks whose **title** differs: `tasks.filter(task => task.title !== title)`. The Delete button passes `task.title`, not `task.id` (`TaskList.tsx` line 113). Every task with that title is removed. Fix: pass and compare `id`.
+
 ---
 
 ## BUG-02 · Edit · Saving an edit wipes the note and resets Importance to Low and Category to Hobby
@@ -56,6 +58,8 @@ Severity = how bad the effect is for the user. Priority = how soon it should be 
 
 **Priority:** P1, it happens on every edit, not in a corner case
 
+**Root cause (from code):** `src/components/TaskList.tsx`, `handleEdit()` (lines 20–26) fills the edit state with fixed values, not the task's own: `setEditDescription('')`, `setEditImportance('Low')`, `setEditLabel('Hobby')`. The two dropdowns show `task.importance` / `task.label` (lines 63, 72), not the edit state, so the form hides this. `handleSaveEdit()` then saves the fixed values. It also always saves `completed: false` (line 35), so editing a completed task reopens it.
+
 ---
 
 ## BUG-03 · Edit · Cancel marks an open task as completed
@@ -75,6 +79,8 @@ Severity = how bad the effect is for the user. Priority = how soon it should be 
 **Severity:** Medium, wrong status, but the user can switch it back
 
 **Priority:** P2, Cancel should never change data
+
+**Root cause (from code):** `src/components/TaskList.tsx`, the Cancel button's `onClick` (lines 88–93) calls `onToggleComplete(task.id)` when the task is not completed. Cancel should only call `setIsEditing(null)`.
 
 ---
 
@@ -96,6 +102,8 @@ Severity = how bad the effect is for the user. Priority = how soon it should be 
 
 **Priority:** P2, no data lost, but the feature is unusable
 
+**Root cause (from code):** `src/App.tsx`, `sortedTasks` (lines 51–57) compares the importance **text** with `localeCompare`, which gives alphabetical order: High < Low < Medium. Fix: map Low/Medium/High to 1/2/3 and compare the numbers.
+
 ---
 
 ## BUG-05 · Add · A task with an empty title is created
@@ -114,6 +122,8 @@ Severity = how bad the effect is for the user. Priority = how soon it should be 
 **Severity:** Medium, breaks requirement 1; empty cards are hard to identify
 
 **Priority:** P2
+
+**Root cause (from code):** `src/components/TaskForm.tsx`, `handleSubmit()` (line 19) builds and adds the task with no check on `title`. The only hint is a `cursor-not-allowed` class on the button; the click still submits.
 
 ---
 
@@ -136,6 +146,8 @@ Severity = how bad the effect is for the user. Priority = how soon it should be 
 
 **Priority:** P2, confirm the expected behaviour with the product owner first (open question)
 
+**Root cause (from code):** `src/App.tsx`, only `handleAddTask()` (line 30) calls `localStorage.setItem`. `handleDeleteTasks()`, `handleToggleComplete()` and `handleEditTask()` change the state but never save it. On reload, the old list from `localStorage` comes back.
+
 ---
 
 ## BUG-07 · Edit · An edited title is not capitalised
@@ -155,6 +167,8 @@ Severity = how bad the effect is for the user. Priority = how soon it should be 
 **Severity:** Low, cosmetic, but it breaks requirement 6
 
 **Priority:** P3
+
+**Root cause (from code):** `src/components/TaskList.tsx`, `handleSaveEdit()` (line 28) saves `editTitle` as typed. Only `TaskForm.tsx` calls `capitalize()` (line 24), so the rule applies on Add only.
 
 ---
 
