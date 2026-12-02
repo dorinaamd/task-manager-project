@@ -57,7 +57,10 @@ curl -X 'POST' \
   "photoUrls": ["string"],
   "status": "available"
 }'
+
+
 ## 4. Automation
+
 
 - **Tests:** 6 · **passed:** 5 · **failed:** 1 (DOC-GAP: pet cannot be created without name)
 - **The red test matches:** T06 / Bug report (POST /pet without `name`)
