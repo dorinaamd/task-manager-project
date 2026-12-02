@@ -31,6 +31,15 @@
 **Title:** POST /pet allows creating a pet without a required 'name' field
 
 **Request:** POST https://petstore.swagger.io/v2/pet
+## 4. Automation
+
+
+- **Tests:** 6 · **passed:** 5 · **failed:** 1 (DOC-GAP: pet cannot be created without name)
+- **The red test matches:** T06 / Bug report (POST /pet without `name`)
+- **Trace:**
+  - **Sent:** `{"id": 1050320054, "photoUrls": [], "status": "available"}` (no `name` field)
+  - **Got:** `200 OK` with the same body (no `name` field)
+  - **Took:** ~724 ms
 
 **Body sent:**
 ```json
@@ -59,12 +68,3 @@ curl -X 'POST' \
 }'
 
 
-## 4. Automation
-
-
-- **Tests:** 6 · **passed:** 5 · **failed:** 1 (DOC-GAP: pet cannot be created without name)
-- **The red test matches:** T06 / Bug report (POST /pet without `name`)
-- **Trace:**
-  - **Sent:** `{"id": 1050320054, "photoUrls": [], "status": "available"}` (no `name` field)
-  - **Got:** `200 OK` with the same body (no `name` field)
-  - **Took:** ~724 ms
