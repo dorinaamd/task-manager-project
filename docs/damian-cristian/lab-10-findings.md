@@ -1,55 +1,51 @@
-# Lab 10 findings - Damian Cristian (TI-241)
+# Laboratorul 10 · Teste automate cu Playwright — Damian Cristian, TI-241
 
-Playwright tests: `tests/damian-cristian.spec.ts`
-Config: `playwright.config.ts` (starts `npm run dev` on port 5173, Chromium only)
-Run: `npx playwright test`
+## Rezultatele testelor
 
-## Test results
-
-| # | Test | Feature / rule | Result |
+| # | Test | Funcționalitate / regulă | Rezultat |
 | :-- | :--- | :--- | :--- |
-| 1 | app opens with the Daybreak Tasks header and an empty list | smoke | Pass |
-| 2 | F1: a created task shows its title, importance and category | F1 | Pass |
-| 3 | R3/R4/R5: a task created with untouched fields is Medium, Work and not completed | R3, R4, R5 | Pass |
-| 4 | R1: an empty title must not create a task | R1 | **FAIL** |
-| 5 | R6: the first letter of the title is capitalized | R6 | Pass |
-| 6 | F4: Mark Done / Mark Undone toggles the task state | F4 | Pass |
-| 7 | F5: filtering by category shows only matching tasks | F5 | Pass |
-| 8 | F6: "Priority: Low to High" orders tasks Low, Medium, High | F6 | **FAIL** |
-| 9 | F1: created tasks are still listed after a page reload | F1 | Pass |
-| 10 | F2: deleting one of two tasks with the same title keeps the other | F2 | **FAIL** |
+| 1 | aplicația se deschide cu titlul Daybreak Tasks și o listă goală | smoke | Pass |
+| 2 | F1: un task creat își afișează titlul, importanța și categoria | F1 | Pass |
+| 3 | R3/R4/R5: un task creat fără a schimba câmpurile este Medium, Work și nefinalizat | R3, R4, R5 | Pass |
+| 4 | R1: un titlu gol nu trebuie să creeze un task | R1 | **FAIL** |
+| 5 | R6: prima literă a titlului devine majusculă | R6 | Pass |
+| 6 | F4: Mark Done / Mark Undone schimbă starea task-ului | F4 | Pass |
+| 7 | F5: filtrarea după categorie afișează doar task-urile potrivite | F5 | Pass |
+| 8 | F6: „Priority: Low to High” ordonează task-urile Low, Medium, High | F6 | **FAIL** |
+| 9 | F1: task-urile create rămân în listă după reîncărcarea paginii | F1 | Pass |
+| 10 | F2: ștergerea unuia din două task-uri cu același titlu îl păstrează pe celălalt | F2 | **FAIL** |
 
-Summary of the run: `3 failed, 7 passed`. The results were the same on three runs in a row, so the failures are not flaky. Each failure comes from a bug in the app, explained below.
+Rezumatul rulării: `3 failed, 7 passed`. Am rulat de trei ori la rând și rezultatele au fost aceleași, deci testele nu sunt instabile (flaky). Fiecare eșec vine dintr-un bug real al aplicației, explicat mai jos.
 
-## Failure 1 - a task with an empty title is created (R1)
+## Eșecul 1 – se creează un task cu titlu gol (R1)
 
-- **Steps**: Open the app. Leave the title field empty. Click **Create Task**.
-- **Expected**: No task is created (`.task-item` count = `0`), because R1 says the title is required.
-- **Received**: `1`. A card with no title appears (only "Importance: Medium" and "Category: Work").
-- **Evidence**:
+- **Pași**: Deschid aplicația. Las câmpul titlului gol. Apăs **Create Task**.
+- **Așteptat**: Nu se creează niciun task (numărul de `.task-item` = `0`), pentru că R1 spune că titlul este obligatoriu.
+- **Obținut**: `1`. Apare un card fără titlu (doar „Importance: Medium” și „Category: Work”).
+- **Dovadă**:
 
-  ![empty title creates a task](empty-title.png)
+  ![titlul gol creează un task](empty-title.png)
 
-- **Root cause**: `src/components/TaskForm.tsx`, `handleSubmit` (lines 19-31), builds the task and calls `onAddTask(newTask)` without checking `title`. The input (lines 41-47) has no `required` attribute, and the submit button (lines 81-87) is never disabled. It only gets the `cursor-not-allowed` class when the title is empty (line 84), so it looks blocked but still submits.
+- **Cauza în cod**: `src/components/TaskForm.tsx`, `handleSubmit` (liniile 19-31), construiește task-ul și apelează `onAddTask(newTask)` fără să verifice `title`. Câmpul (liniile 41-47) nu are atributul `required`, iar butonul de trimitere (liniile 81-87) nu este dezactivat niciodată. Primește doar clasa `cursor-not-allowed` când titlul e gol (linia 84), deci pare blocat, dar trimite totuși formularul.
 
-## Failure 2 - "Priority: Low to High" sorts alphabetically (F6)
+## Eșecul 2 – „Priority: Low to High” sortează alfabetic (F6)
 
-- **Steps**: Create "Medium task" (Medium), "High task" (High), "Low task" (Low). Keep the sort on **Priority: Low to High**.
-- **Expected**: Order `Low task`, `Medium task`, `High task`.
-- **Received**: Order `High task`, `Low task`, `Medium task`.
-- **Evidence**:
+- **Pași**: Creez „Medium task” (Medium), „High task” (High), „Low task” (Low). Las sortarea pe **Priority: Low to High**.
+- **Așteptat**: Ordinea `Low task`, `Medium task`, `High task`.
+- **Obținut**: Ordinea `High task`, `Low task`, `Medium task`.
+- **Dovadă**:
 
-  ![sort order is alphabetical](sort-low-to-high.png)
+  ![sortarea este alfabetică](sort-low-to-high.png)
 
-- **Root cause**: `src/App.tsx`, lines 51-57, sorts with `a.importance.localeCompare(b.importance)` (line 53). This compares the words "High", "Low" and "Medium" as text, so the order is alphabetical (H < L < M), not by priority. "High to Low" (line 55) is wrong too: it gives Medium, Low, High. The sort needs a rank for each level, for example `{ Low: 1, Medium: 2, High: 3 }`.
+- **Cauza în cod**: `src/App.tsx`, liniile 51-57, sortează cu `a.importance.localeCompare(b.importance)` (linia 53). Astfel se compară cuvintele „High”, „Low” și „Medium” ca text, deci ordinea este alfabetică (H < L < M), nu după prioritate. Nici „High to Low” (linia 55) nu este corect: dă Medium, Low, High. Sortarea are nevoie de un rang pentru fiecare nivel, de exemplu `{ Low: 1, Medium: 2, High: 3 }`.
 
-## Failure 3 - deleting one task deletes every task with the same title (F2)
+## Eșecul 3 – ștergerea unui task șterge toate task-urile cu același titlu (F2)
 
-- **Steps**: Create "Go jogging" (Hobby) and "Go jogging" (Work). Click **Delete** on the first card.
-- **Expected**: One task is left (`.task-item` count = `1`).
-- **Received**: `0`. Both tasks are gone.
-- **Evidence**:
+- **Pași**: Creez „Go jogging” (Hobby) și „Go jogging” (Work). Apăs **Delete** pe primul card.
+- **Așteptat**: Rămâne un singur task (numărul de `.task-item` = `1`).
+- **Obținut**: `0`. Ambele task-uri au dispărut.
+- **Dovadă**:
 
-  ![both same-title tasks deleted](delete-same-title.png)
+  ![ambele task-uri cu același titlu șterse](delete-same-title.png)
 
-- **Root cause**: `src/components/TaskList.tsx`, line 113, calls `onDeleteTask(task.title)`, so it sends the title instead of the unique `task.id`. Then `src/App.tsx`, `handleDeleteTasks` (lines 39-41), removes every task whose title matches: `tasks.filter(task => task.title !== title)`. Titles are not unique, so both tasks are removed. The delete should use `task.id`, the same way `handleToggleComplete` does (line 35).
+- **Cauza în cod**: `src/components/TaskList.tsx`, linia 113, apelează `onDeleteTask(task.title)`, adică trimite titlul în loc de `task.id`, care este unic. Apoi `src/App.tsx`, `handleDeleteTasks` (liniile 39-41), șterge toate task-urile cu titlul respectiv: `tasks.filter(task => task.title !== title)`. Titlurile nu sunt unice, deci se șterg ambele. Ștergerea trebuie să folosească `task.id`, la fel ca `handleToggleComplete` (linia 35).
