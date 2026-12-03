@@ -1,7 +1,5 @@
 # Bug-uri găsite – Daybreak Tasks
 
-Testat pe http://localhost:5173/ (testare exploratorie + citirea codului sursă).
-
 ## BAG1 – Se poate crea un task fără titlu
 - **Pași:** 1. Lasă câmpul „What do you need to do?” gol. 2. Apasă „Create Task”.
 - **Rezultat actual:** Apare un card fără titlu.
