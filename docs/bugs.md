@@ -1,75 +1,132 @@
-# Lista bug-urilor
-    pasul 1 pentru toate bugurile mai intai accesam siteul
+# Lista bug-urilor — Daybreak Tasks
 
-## 1.Task-ul poate fi creat fara denumire
-    pasii: 
-        2. apasam butonul create task (fara a introduce denumire)
-        3. nu trebuie sa apara un task nou
+**Mediu:** build local (`npm run dev`), <http://localhost:5173>, Chromium.  
+**Precondiții:** aplicația este deschisă; task-urile se creează din formularul principal.  
+**Teste automate:** `tests/top-10-complex.spec.ts`
 
+---
 
-## 2.La stergerea unui task cu aceeasi denumire, sunt sterse toate
-    - indiferent de denumire
-    - infiferent de importanta / categorir
-    pasii:
-        2. creem 2 taskuri cu aceeasi denumire (de exemplu testare)
-            a.introducem denumirea 'testare' in caseta "What do you need to do"
-            b.apasam butonul create task
-            c.repetam a si b inca o data        
-        3. apasam butonul delete
-        4. asteptam sa fie sters doar un task
+## BUG-01 · Task creat fără denumire
 
-## 3.Editarea unui task nu este vizibila
-    de facto aceasta este vizibila dupa salvare, dar nu functioneza corect caseta cascada la Importance si Category (Nu este afisata schimbarea)
+**Pași:**
+1. Lasă gol câmpul „What do you need to do?”.
+2. Apasă „Create Task”.
 
+**Așteptat:** Nu se creează niciun task.  
+**Actual:** Se creează un task fără titlu.  
+**Severitate / Prioritate:** High / P1
 
-## 4.Dupa editari sortarea nu este corecta
-    putem edita importanta unui task de la low la high dar ordinea acestuia nu se va modifica
+---
 
-## 5.Editarea nu modifica importanta / categoria
-    este afisata schimbarea, dar sistemul nu ia in considerare aceasta
+## BUG-02 · Ștergerea șterge toate task-urile cu aceeași denumire
 
-## 6.Stergerea nu este definitiva
-    dispare pe moment, apare la refresh
-        Pasii:
-            1.introducem denumirea testare in caseta "What do you need to do"
-            2.apasam butonul create task
-            3.apasam butonul delete la taskul creat
-            4.facem refresh la pagina
-            5.asteptam sa nu existe nicio testare
+**Pași:**
+1. Creează două task-uri cu denumirea „testare”.
+2. Apasă „Delete” la primul task.
 
+**Așteptat:** Se șterge doar task-ul selectat; al doilea rămâne.  
+**Actual:** Se șterg ambele task-uri.  
+**Severitate / Prioritate:** High / P1
 
-## 7.Editarea se realizeaza incorect
-    se modifica importanta, categoria, dispare descrierea
-        Pasii:
-            1.introducem denumirea testare in caseta "What do you need to do"
-            2.introducem nota 'testarea modificarii' in caseta Add a note (optional)
-            3.apasam butonul create task
-            4.accesam butonul Edit la taskul creat
-            5.modificam importanta taskului din lista derulanta de la medium la high
-            6.Accesam butonul save changes
-            7.asteptam ca nota 'testarea modificarii' sa fie afisata 
+---
 
-## 8.Sortatrea nu este corecta
-    La selectarea de la important la neimportant mai intai se afiseaza medium, low apoi high
-        Pasii:
-            1.introducem denumirea 'low priority' in caseta "What do you need to do"
-                selectam prioritatea low
-            2.accesam butonul create task
-            1.introducem denumirea 'medium priority' in caseta "What do you need to do"
-                selectam prioritatea medium
-            2.accesam butonul create task
-            1.introducem denumirea 'high priority' in caseta "What do you need to do"
-                selectam prioritatea high
-            2.accesam butonul create task
-            7.din caseta derulanta setam sortarea priority low to high
-            8.asteptam ca teskurile sa fie in ordinea  low priority  ->   medium priority  ->  high priority
-        
-## 9.Titlurile taskurilor editate sunt cu litera mica
-    la editarea titlului, nu apare majuscula la fel ca la creeare
-        Pasii:
-            1.introducem denumirea 'testare' in caseta "What do you need to do"            
-            3.apasam butonul create task
-            4.accesam butonul Edit la taskul creat
-            5.modificam denumirea din caseta title la 'test'
-            6.Accesam butonul save changes
-            7.asteptam ca nota 'testarea modificarii' sa fie afisata
+## BUG-03 · Dropdown-urile din editare nu afișează schimbarea
+
+**Pași:**
+1. Creează un task cu Importance „Medium” și Category „Work”.
+2. Apasă „Edit”.
+3. Selectează Importance „High” și Category „Social”.
+
+**Așteptat:** Dropdown-urile afișează „High” și „Social”.  
+**Actual:** Rămân pe „Medium” și „Work”.  
+**Severitate / Prioritate:** Medium / P2
+
+---
+
+## BUG-04 · Sortarea nu se face după editarea priorității
+
+**Pași:**
+1. Creează „Alpha” cu Low și „Beta” cu Medium.
+2. Setează sortarea „Priority: Low to High”.
+3. Editează „Alpha”, setează High și apasă „Save Changes”.
+
+**Așteptat:** „Beta” apare înaintea lui „Alpha”.  
+**Actual:** „Alpha” rămâne primul; lista nu se re-sortează.  
+**Severitate / Prioritate:** Medium / P2
+
+---
+
+## BUG-05 · Editarea resetează importanța și categoria
+
+**Pași:**
+1. Creează un task cu Importance „Medium” și Category „Work”.
+2. Apasă „Edit”.
+3. Apasă direct „Save Changes”.
+
+**Așteptat:** Task-ul păstrează „Medium” și „Work”.  
+**Actual:** Task-ul devine „Low” și „Hobby”.  
+**Severitate / Prioritate:** High / P1
+
+---
+
+## BUG-06 · Ștergerea nu este definitivă
+
+**Pași:**
+1. Creează un task „testare”.
+2. Apasă „Delete”.
+3. Reîncarcă pagina.
+
+**Așteptat:** Task-ul rămâne șters.  
+**Actual:** Task-ul reapare în listă.  
+**Severitate / Prioritate:** High / P1
+
+---
+
+## BUG-07 · Editarea pierde nota și schimbă categoria
+
+**Pași:**
+1. Creează „testare” cu nota „testarea modificarii”, Importance „Medium” și Category „Work”.
+2. Apasă „Edit”.
+3. Schimbă Importance în „High” și apasă „Save Changes”.
+
+**Așteptat:** Nota rămâne afișată, iar Category rămâne „Work”.  
+**Actual:** Nota dispare, iar Category devine „Hobby”.  
+**Severitate / Prioritate:** High / P1
+
+---
+
+## BUG-08 · Sortarea priorităților este greșită
+
+**Pași:**
+1. Creează „Low priority” cu Low, „Medium priority” cu Medium și „High priority” cu High.
+2. Selectează „Priority: Low to High”.
+
+**Așteptat:** Low priority → Medium priority → High priority.  
+**Actual:** High priority → Low priority → Medium priority.  
+**Severitate / Prioritate:** Medium / P2
+
+---
+
+## BUG-09 · Titlul editat rămâne cu literă mică
+
+**Pași:**
+1. Creează un task „testare” (apare „Testare”).
+2. Apasă „Edit” și schimbă titlul în „test”.
+3. Apasă „Save Changes”.
+
+**Așteptat:** Titlul devine „Test”.  
+**Actual:** Titlul rămâne „test”.  
+**Severitate / Prioritate:** Low / P3
+
+---
+
+## BUG-10 · „Cancel” marchează task-ul ca finalizat
+
+**Pași:**
+1. Creează un task nou.
+2. Apasă „Edit”.
+3. Apasă „Cancel”.
+
+**Așteptat:** Task-ul rămâne nefinalizat.  
+**Actual:** Task-ul devine finalizat, iar butonul devine „Mark Undone”.  
+**Severitate / Prioritate:** High / P2
