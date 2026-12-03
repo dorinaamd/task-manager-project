@@ -13,14 +13,14 @@ test('an unknown pet returns 404', async ({ request }) => {
 
 test('my pet can be created and read back', async ({ request }) => {
   const created = await request.post(`${API}/pet`, {
-    data: { id: MY_ID, name: 'Lab11-ana', photoUrls: [], status: 'available' },
+    data: { id: MY_ID, name: 'Lab11-evelina', photoUrls: [], status: 'available' },
   });
   expect(created.status()).toBe(200);
 
   const res = await request.get(`${API}/pet/${MY_ID}`);
   expect(res.status()).toBe(200);
   const pet = await res.json();
-  expect(pet.name).toBe('Lab11-ana');
+  expect(pet.name).toBe('Lab11-evelina');
   expect(pet.status).toBe('available');
 
   await request.delete(`${API}/pet/${MY_ID}`);
