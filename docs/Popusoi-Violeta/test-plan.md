@@ -20,7 +20,7 @@ Testing will focus on task creation, editing, completion, filtering, and input v
 | ID | Test Case | Steps | Expected Result |
 |---|---|---|---|
 | TC-01 | Create a task with High importance | Enter a valid title, select High importance, and create the task | Task is created with High importance |
-| TC-02 | Create a task with lowercase title | Enter a title starting with a lowercase letter and create the task | Application enforces the capital-letter requirement |
+| TC-02 | Create a task with lowercase title | Enter "buy milk" as the task title and create the task | The task is created with the title "Buy milk" (the first letter is automatically capitalized) |
 | TC-03 | Mark task as incomplete | Complete a task and click Mark Undone | Task status changes to incomplete |
 | TC-04 | Change task category | Edit an existing task and select another category | Updated category is saved |
 | TC-05 | Filter tasks by category | Create tasks in different categories and select one category filter | Only tasks from the selected category are displayed |
@@ -44,6 +44,7 @@ Each discovered defect will be documented with:
 Testing will be considered complete when:
 
 - All six planned test cases have been executed.
+- Every failed test case has a corresponding bug report.
 - Actual test results have been recorded.
 - At least two identified bugs have been documented.
 - The root cause of one bug has been investigated in the source code.
