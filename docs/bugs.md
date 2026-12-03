@@ -1,9 +1,5 @@
 # Lista bug-urilor — Daybreak Tasks
 
-**Mediu:** build local (`npm run dev`), <http://localhost:5173>, Chromium.  
-**Precondiții:** aplicația este deschisă; task-urile se creează din formularul principal.  
-**Teste automate:** `tests/top-10-complex.spec.ts`
-
 ---
 
 ## BUG-01 · Task creat fără denumire
