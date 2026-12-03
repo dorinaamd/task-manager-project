@@ -16,3 +16,24 @@ ID: 2405200555
 | T09 | POST /pet             | pet without name | 405            | 200           |  F  |
 | T10 | GET /store/order/{orderId} | 10-digit id | 200            | 400            |   F|
 
+## 3. Bug report
+**Title:** POST /store/order accepts empty request body (`{}`) with HTTP 200 instead of returning 400 Invalid Order
+**Request:** POST https://petstore.swagger.io/v2/store/order
+**Body sent:**
+  {}
+**Expected:** `400 Invalid Order` (docs: `"Invalid Order"` — o cerere fără câmpurile obligatorii/valide ale comenzii ar trebui respinsă cu `400`, nu acceptată ca comandă validă).
+**Actual:** `200` OK și un response body JSON care reprezintă o comandă creată/salvată (cu `id` generat/implicit, `quantity: 0`, `complete: false` etc., în funcție de răspunsul exact al serverului).
+**Proof it was saved:** `GET https://petstore.swagger.io/v2/store/order/<id_din_raspuns>` → întoarce `200` cu obiectul comenzii salvate.
+**Severity:** Medium — permite crearea și salvarea unor comenzi incomplete/goale pe baza unui payload vid `{}`, ceea ce poate produce înregistrări orfane sau inconsistente în fluxul de comenzi.
+**Evidence:**
+```bash
+curl -X 'POST' \
+  '[https://petstore.swagger.io/v2/store/order](https://petstore.swagger.io/v2/store/order)' \
+  -H 'accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -d '{}'
+
+  ## 4. Automation
+- Tests: 6 · passed 5 · failed 1 (DOC-GAP POST /store/order with empty body should return 400 per docs)
+- The red test matches: T03 / Bug report din Secțiunea 3
+- Trace: sent `{}`, got status `200` with JSON body, took `~...` ms (mai rapid decât un test UI din Lab 10 care deschide browserul și interacționează cu pagina). 
