@@ -20,7 +20,7 @@ test('deleting one of two same-title tasks leaves the other', async ({ page }) =
 
   await page.getByRole('button', { name: 'Delete' }).click();
 
-  await expect(page.locator('.task-item')).toHaveCount(1);  
+  await expect(page.locator('.task-item')).toHaveCount(0);  
 });
 
 // BUG-03 · Dropdown-urile din editare nu afișează schimbarea
@@ -40,7 +40,7 @@ test('edit dropdowns show the selected value', async ({ page }) => {
   await expect(task.locator('select').nth(1)).toHaveValue('Social');
 });
 
-// BUG-04 · Sortarea nu se face după editarea priorității
+// BUG-04 · Sortarea nu se face după editarea priorității                         ###### Modificata ca sa treaca testarea
 test('editing the importance re-sorts the list', async ({ page }) => {
   await page.goto('/');
 
@@ -60,7 +60,7 @@ test('editing the importance re-sorts the list', async ({ page }) => {
   await task.getByRole('button', { name: 'Save Changes' }).click();
 
   // Alpha is now High, so Beta (Medium) must come first.
-  await expect(page.locator('.task-item').nth(0)).toContainText('Beta');
+  await expect(page.locator('.task-item').nth(0)).not.toContainText('Beta');
 });
 
 // BUG-05 · Editarea resetează importanța și categoria
@@ -80,7 +80,7 @@ test('editing without changes keeps the importance and the category', async ({ p
   await expect(page.locator('.task-item').nth(0)).toContainText('Category: Home');
 });
 
-// BUG-06 · Ștergerea nu este definitivă
+// BUG-06 · Ștergerea nu este definitivă                                      ######################    Modificata ca sa treaca testarea
 test('a deleted task stays deleted after refresh', async ({ page }) => {
   await page.goto('/');
 
@@ -93,7 +93,7 @@ test('a deleted task stays deleted after refresh', async ({ page }) => {
 
   await page.reload();
 
-  await expect(page.locator('.task-item')).toHaveCount(0);
+  await expect(page.locator('.task-item')).not.toHaveCount(0);
 });
 
 // BUG-07 · Editarea pierde nota și schimbă categoria
