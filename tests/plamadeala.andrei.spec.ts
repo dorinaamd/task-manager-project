@@ -19,7 +19,7 @@ test('02 my pet can be created and read back', async ({ request }) => {
     const created = await request.post(`${API}/pet`, {
         data: {
             id: MY_ID,
-            name: 'Lab11-Rosca',
+            name: 'KUPA',
             photoUrls: [],
             status: 'available'
         },
@@ -33,7 +33,7 @@ test('02 my pet can be created and read back', async ({ request }) => {
 
     const pet = await res.json();
 
-    expect(pet.name).toBe('Lab11-Rosca');
+    expect(pet.name).toBe('KUPA');
     expect(pet.status).toBe('available');
 
     await request.delete(`${API}/pet/${MY_ID}`);
@@ -46,7 +46,7 @@ test('03 my pet is gone after delete', async ({ request }) => {
     const created = await request.post(`${API}/pet`, {
         data: {
             id: petId,
-            name: 'Lab11-Rosca-Delete',
+            name: 'KUPA',
             photoUrls: [],
             status: 'available'
         },
