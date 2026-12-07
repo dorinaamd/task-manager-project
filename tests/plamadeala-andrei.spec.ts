@@ -80,7 +80,7 @@ test('editing without changes keeps the importance and the category', async ({ p
   await expect(page.locator('.task-item').nth(0)).toContainText('Category: Home');
 });
 
-// BUG-06: deleting a task must survive a page refresh.
+// BUG-06 · Ștergerea nu este definitivă
 test('a deleted task stays deleted after refresh', async ({ page }) => {
   await page.goto('/');
 
@@ -96,7 +96,7 @@ test('a deleted task stays deleted after refresh', async ({ page }) => {
   await expect(page.locator('.task-item')).toHaveCount(0);
 });
 
-// BUG-07: editing the title must keep the note.
+// BUG-07 · Editarea pierde nota și schimbă categoria
 test('editing the title keeps the note', async ({ page }) => {
   await page.goto('/');
 
@@ -113,7 +113,7 @@ test('editing the title keeps the note', async ({ page }) => {
   await expect(page.locator('.task-item').nth(0)).toContainText('Quarterly numbers');
 });
 
-// BUG-08: priority sorting must be Low, Medium, High, not alphabetical.
+// BUG-08 · Sortarea priorităților este greșită
 test('priority sorting is Low, Medium, High', async ({ page }) => {
   await page.goto('/');
 
@@ -136,7 +136,7 @@ test('priority sorting is Low, Medium, High', async ({ page }) => {
   await expect(page.locator('.task-item').nth(2)).toContainText('High priority');
 });
 
-// BUG-09: an edited title must start with a capital letter, like a new title.
+// BUG-09 · Titlul editat rămâne cu literă mică
 test('an edited title starts with a capital letter', async ({ page }) => {
   await page.goto('/');
 
@@ -153,7 +153,7 @@ test('an edited title starts with a capital letter', async ({ page }) => {
   await expect(page.locator('.task-item').nth(0)).toContainText('Test');
 });
 
-// BUG-10: Cancel must close the edit form without changing the task.
+// BUG-10 · „Cancel” marchează task-ul ca finalizat
 test('Cancel edit does not mark the task as done', async ({ page }) => {
   await page.goto('/');
 
@@ -167,3 +167,30 @@ test('Cancel edit does not mark the task as done', async ({ page }) => {
   await expect(page.locator('.task-item').nth(0)
     .getByRole('button', { name: 'Mark Done' })).toBeVisible();
 });
+
+
+
+
+
+
+
+
+// TC-01 · Mark Done schimbă butonul în Mark Undone
+test('clicking Mark Done changes the button to Mark Undone', async ({ page }) => {
+  await page.goto('/');
+
+  await page.getByPlaceholder('What do you need to do?').fill('Buy milk');
+  await page.getByRole('button', { name: 'Create Task' }).click();
+
+  await page.getByRole('button', { name: 'Mark Done' }).click();
+
+  await expect(page.getByRole('button', { name: 'Mark Undone' })).toBeVisible();
+});
+
+// TC-02 · Aplicatia ruleaza in mod normal
+test('the app loads and shows its heading', async ({ page }) => {
+  await page.goto('/');
+
+  await expect(page.getByRole('heading', { name: 'Daybreak Tasks' })).toBeVisible();
+});
+
