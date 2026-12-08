@@ -1,24 +1,22 @@
-# Lab 9 — Bugs found in Daybreak Tasks
+# Laboratorul 9 · Bug-uri găsite în Daybreak Tasks — Damian Cristian, TI-241
 
-**Student:** Damian Cristian · **Group:** TI-241
+Rapoartele complete (pași, rezultat obținut și așteptat, severitate, cauza în cod) sunt în [`bugs.md`](bugs.md). Bug-urile au fost găsite prin testare exploratorie pe http://localhost:5173/ și confirmate prin citirea codului sursă.
 
-Full bug reports (steps, actual vs expected result, severity, root cause in the code) are in [`docs/bugs.md`](../bugs.md). Found by exploratory testing on http://localhost:5173/ and confirmed by reading the source.
-
-| ID | Bug | Severity | Root cause |
+| ID | Bug | Severitate | Cauza în cod |
 |---|---|---|---|
-| BAG1 | A task can be created with an empty title | High | `TaskForm.tsx` — no title check in `handleSubmit` |
-| BAG2 | Leading space: title not capitalised; spaces-only title accepted | Medium | `TaskForm.tsx` — `capitalize` has no `trim()` |
-| BAG3 | Delete removes every task with the same title | High | `App.tsx` — filters by `title`, not `id` |
-| BAG4 | Delete, edit and Done are lost after refresh | High | `App.tsx` — `localStorage` saved only when adding |
-| BAG5 | Sort by priority is wrong | Medium | `App.tsx` — alphabetical `localeCompare` |
-| BAG6 | Edit form does not show the current note / importance / category | Medium | `TaskList.tsx` — `handleEdit` sets fixed values |
-| BAG7 | After Save, importance becomes Low and category Hobby | High | same as BAG6 |
-| BAG8 | Edit dropdowns do not change visually | Medium | `TaskList.tsx` — wrong `value` binding |
-| BAG9 | Save on a completed task makes it not completed | Medium | `TaskList.tsx` — `handleSaveEdit` always sets `completed: false` |
-| BAG10 | Cancel in Edit marks the task as completed | High | `TaskList.tsx` — Cancel calls `onToggleComplete` |
-| BAG11 | Edit allows an empty or lowercase title | Medium | `TaskList.tsx` — `handleSaveEdit` has no check and no capitalise (R1, R6) |
-| BAG12 | Wrong cursor on the Edit button | Low | `TaskList.tsx` — `cursor-wait` class |
-| BAG13 | Wrong cursor on the Cancel button | Low | `TaskList.tsx` — `cursor-text` class |
-| BAG14 | Completed tasks look almost the same as active ones | Low (UX) | background contrast 1.13:1 (measured in lab 7) |
+| BAG1 | Se poate crea un task cu titlu gol | High | `TaskForm.tsx` — `handleSubmit` nu verifică titlul |
+| BAG2 | Cu spațiu la început titlul nu primește majusculă; un titlu doar din spații este acceptat | Medium | `TaskForm.tsx` — `capitalize` nu face `trim()` |
+| BAG3 | Delete șterge toate task-urile cu același titlu | High | `App.tsx` — filtrează după `title`, nu după `id` |
+| BAG4 | Ștergerea, editarea și Done se pierd după refresh | High | `App.tsx` — `localStorage` se salvează doar la adăugare |
+| BAG5 | Sortarea după prioritate este greșită | Medium | `App.tsx` — `localeCompare` alfabetic |
+| BAG6 | Formularul de editare nu arată nota / importanța / categoria curentă | Medium | `TaskList.tsx` — `handleEdit` pune valori fixe |
+| BAG7 | După Save, importanța devine Low și categoria Hobby | High | aceeași cauză ca BAG6 |
+| BAG8 | Listele derulante din Edit nu se schimbă vizual | Medium | `TaskList.tsx` — legare greșită a lui `value` |
+| BAG9 | Save pe un task finalizat îl face nefinalizat | Medium | `TaskList.tsx` — `handleSaveEdit` pune mereu `completed: false` |
+| BAG10 | Cancel în Edit marchează task-ul ca finalizat | High | `TaskList.tsx` — Cancel apelează `onToggleComplete` |
+| BAG11 | Edit permite un titlu gol sau cu literă mică | Medium | `TaskList.tsx` — `handleSaveEdit` nu verifică și nu pune majusculă (R1, R6) |
+| BAG12 | Cursor greșit pe butonul Edit | Low | `TaskList.tsx` — clasa `cursor-wait` |
+| BAG13 | Cursor greșit pe butonul Cancel | Low | `TaskList.tsx` — clasa `cursor-text` |
+| BAG14 | Task-urile finalizate arată aproape la fel ca cele active | Low (UX) | contrast de fundal 1,13:1 |
 
-**Totals:** 14 bugs — 5 High, 6 Medium, 3 Low. The High ones all lose or corrupt user data, so Delete / Edit / refresh are order 1 in the [test plan](test-plan.md).
+**Total:** 14 bug-uri — 5 High, 6 Medium, 3 Low. Cele High duc toate la pierderea sau stricarea datelor utilizatorului, de aceea Delete, Edit și refresh au prioritatea cea mai mare la testare.

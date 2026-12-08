@@ -39,7 +39,7 @@ Check that Daybreak Tasks does what the README promises (features F1–F6, requi
 
 ## 5. Tools
 
-Chrome DevTools (Application → Local Storage, device mode), Playwright, GitHub (branches, pull requests), `docs/bugs.md` for bug reports.
+Chrome DevTools (Application → Local Storage, device mode), Playwright, GitHub (branches, pull requests), `docs/damian-cristian/bugs.md` for bug reports.
 
 ## 6. Priorities and rules
 

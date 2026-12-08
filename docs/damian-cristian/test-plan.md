@@ -59,7 +59,7 @@ Risk = how likely × how bad.
 
 **Done when:**
 - every F1–F6 and R1–R6 has at least one executed test;
-- every failed test has a bug in `docs/bugs.md` with steps and severity;
+- every failed test has a bug in `docs/damian-cristian/bugs.md` with steps and severity;
 - no High bug is left without a report;
 - the Playwright regression tests run green on the expected behaviour or are marked as known failures.
 
