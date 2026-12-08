@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local Playwright output (pre-existing tracked reports are outside this change)
+test-results/
+playwright-report/
+playwright/.cache/
