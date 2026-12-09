@@ -7,7 +7,7 @@
 # Test info
 
 - Name: VezetiuEvelina-api.spec.ts >> DOC-GAP: an order id above 10 returns 400 Invalid ID supplied
-- Location: tests/VezetiuEvelina-api.spec.ts:74:1
+- Location: tests\VezetiuEvelina-api.spec.ts:74:1
 
 # Error details
 
