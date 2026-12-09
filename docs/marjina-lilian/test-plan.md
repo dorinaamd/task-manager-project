@@ -1,7 +1,6 @@
 # Planul de testare – SauceDemo, Sprint 1
 
-Sprint propus: 26.11–02.12.2026. Obiectiv: verificarea fluxului de cumpărare și a riscurilor observate în laboratorul 7. Acesta este un plan, nu un raport de execuție.
-
+Sprint propus: 26.11–02.12.2026. Obiectiv: verificarea fluxului de cumpărare și a riscurilor
 ## 1. Domeniu
 
 IN: checkout, autentificare, coș și catalog (listă, sortare și detalii produs). Verific și accesibilitatea, adaptarea la mobil și compatibilitatea acestor fluxuri.
