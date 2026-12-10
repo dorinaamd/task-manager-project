@@ -39,4 +39,6 @@ Pentru repetare, se șterg sarcinile de test sau se folosesc titluri unice. Test
 
 ## Note de execuție
 
-Rezultatele se completează după rularea aplicației; cazurile marcate „De executat” nu reprezintă rezultate confirmate.
+**Verificat:** `npm run build` a trecut; serverul Vite a răspuns cu HTTP 200 la `GET /`, iar pagina conținea titlul Daybreak Tasks.
+
+**Neverificat în UI:** TP-01–TP-12 și reproducerile BUG-01–BUG-05 nu au fost executate în browser în această sesiune; nu există capturi înainte/după. Rapoartele de bug indică explicit că rezultatele sunt deduse din cod, nu observate. Cazurile „De executat” rămân deschise.
