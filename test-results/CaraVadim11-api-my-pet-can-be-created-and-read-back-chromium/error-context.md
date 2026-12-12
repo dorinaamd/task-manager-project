@@ -6,16 +6,16 @@
 
 # Test info
 
-- Name: VezetiuEvelina-api.spec.ts >> DOC-GAP: an order id above 10 returns 400 Invalid ID supplied
-- Location: tests/VezetiuEvelina-api.spec.ts:74:1
+- Name: CaraVadim11-api.spec.ts >> my pet can be created and read back
+- Location: tests\CaraVadim11-api.spec.ts:13:1
 
 # Error details
 
 ```
 Error: expect(received).toBe(expected) // Object.is equality
 
-Expected: 400
-Received: 404
+Expected: "Lab11-vadim"
+Received: "Lab11-vadimn"
 ```
 
 # Test source
@@ -27,7 +27,7 @@ Received: 404
   4  | const MY_ID = 1847263915; // my id from Step 1
   5  | 
   6  | test('an unknown pet returns 404', async ({ request }) => {
-  7  |   const res = await request.get(`${API}/pet/987654321012`);
+  7  |   const res = await request.get(`${API}/pet/9092004000`);
   8  |   expect(res.status()).toBe(404);
   9  |   const body = await res.json();
   10 |   expect(body.message).toBe('Pet not found');
@@ -35,14 +35,15 @@ Received: 404
   12 | 
   13 | test('my pet can be created and read back', async ({ request }) => {
   14 |   const created = await request.post(`${API}/pet`, {
-  15 |     data: { id: MY_ID, name: 'Lab11-evelina', photoUrls: [], status: 'available' },
+  15 |     data: { id: MY_ID, name: 'Lab11-vadimn', photoUrls: [], status: 'available' },
   16 |   });
   17 |   expect(created.status()).toBe(200);
   18 | 
   19 |   const res = await request.get(`${API}/pet/${MY_ID}`);
   20 |   expect(res.status()).toBe(200);
   21 |   const pet = await res.json();
-  22 |   expect(pet.name).toBe('Lab11-evelina');
+> 22 |   expect(pet.name).toBe('Lab11-vadim');
+     |                    ^ Error: expect(received).toBe(expected) // Object.is equality
   23 |   expect(pet.status).toBe('available');
   24 | 
   25 |   await request.delete(`${API}/pet/${MY_ID}`);
@@ -50,7 +51,7 @@ Received: 404
   27 | 
   28 | test('my pet is gone after delete', async ({ request }) => {
   29 |   await request.post(`${API}/pet`, {
-  30 |     data: { id: MY_ID + 1, name: 'Lab11-evelina-2', photoUrls: [], status: 'available' },
+  30 |     data: { id: MY_ID + 1, name: 'Lab11-vadim-2', photoUrls: [], status: 'available' },
   31 |   });
   32 | 
   33 |   const deleted = await request.delete(`${API}/pet/${MY_ID + 1}`);
@@ -96,7 +97,6 @@ Received: 404
   73 | // Other values will generated exceptions" -> 400 Invalid ID supplied.
   74 | test('DOC-GAP: an order id above 10 returns 400 Invalid ID supplied', async ({ request }) => {
   75 |   const res = await request.get(`${API}/store/order/${MY_ID}`);
-> 76 |   expect(res.status()).toBe(400);
-     |                        ^ Error: expect(received).toBe(expected) // Object.is equality
+  76 |   expect(res.status()).toBe(400);
   77 | });
 ```
