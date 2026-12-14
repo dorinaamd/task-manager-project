@@ -1,17 +1,53 @@
 # Lab 11 — API testing
-## 2. Test cases
 
-| ID | Request | Input | Expected (docs) | Actual | P/F |
-|---|---|---|---|---|---|
-| T06 | POST /store/order | Empty body `{}` | 400 Invalid Order | 200; id: 7148263994, petId: 0, quantity: 0, complete: false | F |
-| T09 | GET /store/order/{orderId} | my 10-digit ID: 7148263995 | 400 Invalid ID supplied | * blocked by Swagger UI; request not sent | * |
+
+## 2. Тест-кейсы
+
+| ID | Сценарий проверки | Ожидаемый результат | Фактический результат | Статус |
+|---|---|---|---|---|
+| T01 | GET `/store/inventory` — получение списка товаров | 200 OK, возвращён список товаров | 200 OK, список товаров получен | P |
+| T02 | POST `/store/order` — создание заказа с корректными данными | 200 OK, заказ создан | 200 OK, заказ создан | P |
+| T03 | GET `/store/order/{orderId}` — получение существующего заказа | 200 OK, возвращены данные заказа | 200 OK, данные заказа получены | P |
+| T04 | DELETE `/store/order/{orderId}` — удаление заказа | 200 OK, заказ удалён | 200 OK, заказ удалён | P |
+| T05 | GET заказа после удаления | 404 Not Found | 404 Not Found | P |
+| T06 | POST `/store/order` с пустым JSON `{}` | Некорректный заказ должен быть отклонён | 200 OK, пустой заказ создан | F |
+| T07 | POST `/store/order` с `quantity: 0` | Поведение не определено документацией | 200 OK, заказ создан с количеством 0 | — |
+| T08 | GET `/store/order/{orderId}` с 10-значным ID | Запрос должен быть проверен API | Swagger UI заблокировал запрос из-за ограничений ввода | * |
 
 ## 3. Отчёт об ошибке
 
-**Название:** POST /store/order принимает пустое тело запроса.
+**Название:** [DOC-GAP] `POST /store/order` сохраняет заказ без обязательных данных.
 
-**Запрос:** POST https://petstore.swagger.io/v2/store/order
+**Запрос:** `POST https://petstore.swagger.io/v2/store/order`
 
-**Отправленные данные:**
+**Отправленное тело:**
+
 ```json
 {}
+```
+
+**Ожидаемый результат:** `400 Invalid Order` — запрос с некорректными данными должен быть отклонён.
+
+**Фактический результат:** `200 OK`. API принял пустой объект и создал заказ:
+
+```json
+{
+  "id": 7148263994,
+  "petId": 0,
+  "quantity": 0,
+  "complete": false
+}
+```
+
+**Доказательство сохранения:** заказ был создан и получил ID `7148263994`.
+
+**Серьёзность:** Major — API принимает пустой заказ и сохраняет запись с нулевыми значениями вместо отклонения некорректного запроса.
+
+**Доказательство — команда curl:**
+
+```bash
+curl -X POST 'https://petstore.swagger.io/v2/store/order' \
+  -H 'accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -d '{}'
+```
